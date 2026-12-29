@@ -60,8 +60,25 @@ left, center, right = st.columns([1,5,2])
 
 with left:
     st.image(logo, width=170)
+with center:
+    st.markdown("""
+    <div style="padding-top:20px;">
+        <h1 style="color:#0D47A1;font-size:58px;font-weight:bold;">
+            NICU KPI DIGITAL DASHBOARD
+        </h1>
 
-อ
+        <h3 style="color:#444;">
+            NICU โรงพยาบาลท่าศาลา
+        </h3>
+
+        <h4 style="color:#888;">
+            ปีงบประมาณ 2570
+        </h4>
+    </div>
+    """, unsafe_allow_html=True)
+
+with right:
+    st.image(baby, width=420)
 st.divider()
 
 # -----------------------------
