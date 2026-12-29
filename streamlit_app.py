@@ -21,9 +21,13 @@ baby = Image.open("Kawaii NICU KPI Dashboard Baby.png")
 # -----------------------------
 st.markdown("""
 <style>
-
+img{
+    border-radius:20px;
+    box-shadow:0 10px 30px rgba(0,0,0,.18);
+}
 .main{
-    background:#f5f8fc;
+    background:linear-gradient(180deg,#eef7ff,#ffffff);
+}
 }
 
 .card{
@@ -55,14 +59,18 @@ st.markdown("""
 left, center, right = st.columns([1,5,2])
 
 with left:
-    st.image(logo, width=110)
+st.image(logo, width=170)
 
 with center:
 
     st.markdown("""
     <div style="padding-top:20px">
 
-    <h1 style="color:#1565C0;margin-bottom:0;">
+   <h1 style="
+color:#0D47A1;
+font-size:54px;
+font-weight:800;
+margin-bottom:0;">
     NICU KPI DIGITAL DASHBOARD
     </h1>
 
@@ -78,7 +86,7 @@ with center:
     """, unsafe_allow_html=True)
 
 with right:
-    st.image(baby, width=220)
+   st.image(baby, use_container_width=True)
 
 st.divider()
 
