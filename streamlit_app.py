@@ -491,3 +491,102 @@ with right:
     fig.update_layout(height=420)
 
     st.plotly_chart(fig,use_container_width=True)
+# ======================================
+# MONTHLY TREND
+# ======================================
+
+st.divider()
+
+st.subheader("📈 แนวโน้ม KPI รายเดือน")
+
+trend = pd.DataFrame({
+
+"เดือน":[
+"ต.ค.","พ.ย.","ธ.ค.","ม.ค.","ก.พ.","มี.ค.",
+"เม.ย.","พ.ค.","มิ.ย.","ก.ค.","ส.ค.","ก.ย."
+],
+
+"ผ่านเป้าหมาย":[
+6,7,7,8,8,8,9,9,8,9,10,10
+],
+
+"เฝ้าระวัง":[
+3,2,2,2,1,1,1,1,2,1,0,0
+],
+
+"ไม่ผ่าน":[
+1,1,1,0,1,1,0,0,0,0,0,0
+]
+
+})
+
+fig = px.line(
+
+trend,
+
+x="เดือน",
+
+y=["ผ่านเป้าหมาย","เฝ้าระวัง","ไม่ผ่าน"],
+
+markers=True,
+
+line_shape="spline"
+
+)
+
+fig.update_layout(
+
+height=500,
+
+plot_bgcolor="white",
+
+paper_bgcolor="white",
+
+legend_title="",
+
+xaxis_title="",
+
+yaxis_title="จำนวน KPI"
+
+)
+
+st.plotly_chart(fig,use_container_width=True)
+# ======================================
+# KPI STATUS
+# ======================================
+
+st.divider()
+
+st.subheader("🟢 สถานะตัวชี้วัด")
+
+status=[]
+
+for i in range(len(df)):
+
+    target=df.loc[i,"Target"]
+
+    actual=df.loc[i,"Actual"]
+
+    if actual>=target:
+
+        status.append("🟢 ผ่าน")
+
+    elif actual>=target*0.8:
+
+        status.append("🟡 เฝ้าระวัง")
+
+    else:
+
+        status.append("🔴 ไม่ผ่าน")
+
+df["สถานะ"]=status
+
+st.dataframe(
+
+df,
+
+use_container_width=True,
+
+hide_index=True
+
+)
