@@ -59,7 +59,7 @@ img{
 left, center, right = st.columns([1,5,2])
 
 with left:
-st.image(logo, width=170)
+    st.image(logo, width=170)
 
 with center:
 
@@ -86,7 +86,7 @@ margin-bottom:0;">
     """, unsafe_allow_html=True)
 
 with right:
-   st.image(baby, use_container_width=True)
+    st.image(baby, use_container_width=True)
 
 st.divider()
 
