@@ -2,5 +2,4 @@ streamlit
 pandas
 plotly
 Pillow
-gspread
-google-auth
+openpyxl
