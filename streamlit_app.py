@@ -9,6 +9,7 @@ st.set_page_config(
 # ------------------------
 # CSS
 # ------------------------
+from PIL import Image
 st.markdown("""
 <style>
 
