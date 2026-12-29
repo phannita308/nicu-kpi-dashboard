@@ -292,57 +292,6 @@ with d:
 
 st.markdown("<br>",unsafe_allow_html=True)
 
-# ---------------------------------
-# Filter st.markdown("<br>", unsafe_allow_html=True)
-
-c1,c2,c3,c4 = st.columns(4)
-
-cards = [
-("📋","KPI ทั้งหมด","10","#1976D2"),
-("✅","ผ่านเป้าหมาย","7","#2E7D32"),
-("⚠️","เฝ้าระวัง","2","#F9A825"),
-("❌","ไม่ผ่าน","1","#E53935")
-]
-
-cols=[c1,c2,c3,c4]
-
-for col,(icon,title,value,color) in zip(cols,cards):
-
-    with col:
-
-        st.markdown(f"""
-        <div style="
-        background:white;
-        border-radius:22px;
-        padding:25px;
-        text-align:center;
-        box-shadow:0 10px 25px rgba(0,0,0,.08);
-        border-top:8px solid {color};
-        ">
-
-        <div style="font-size:52px">
-        {icon}
-        </div>
-
-        <div style="
-        font-size:54px;
-        color:{color};
-        font-weight:bold;
-        ">
-        {value}
-        </div>
-
-        <div style="
-        font-size:24px;
-        font-weight:bold;
-        ">
-        {title}
-        </div>
-
-        </div>
-        """,unsafe_allow_html=True)
-# ---------------------------------
-
 f1, f2, f3 = st.columns(3)
 
 with f1:
@@ -378,27 +327,6 @@ with f3:
     )
 
 st.divider()
-
-# ---------------------------------
-# KPI Cards
-# ---------------------------------
-
-c1,c2,c3,c4 = st.columns(4)
-
-with c1:
-    st.metric("KPI ทั้งหมด",10)
-
-with c2:
-    st.metric("ผ่านเป้าหมาย",7)
-
-with c3:
-    st.metric("เฝ้าระวัง",2)
-
-with c4:
-    st.metric("ไม่ผ่าน",1)
-
-st.divider()
-
 # ---------------------------------
 # Data
 # ---------------------------------
