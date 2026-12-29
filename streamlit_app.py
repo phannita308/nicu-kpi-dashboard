@@ -590,3 +590,74 @@ use_container_width=True,
 hide_index=True
 
 )
+# =====================================================
+# KPI SCOREBOARD
+# =====================================================
+
+st.divider()
+
+st.subheader("🎯 KPI Scoreboard")
+
+score = df.copy()
+
+score["ร้อยละ"] = (score["Actual"] / score["Target"] * 100).round(1)
+
+for i, row in score.iterrows():
+
+    st.markdown(f"### {row['ตัวชี้วัด']}")
+
+    if row["ร้อยละ"] >= 100:
+
+        st.success(f"ผ่านเป้าหมาย ({row['ร้อยละ']}%)")
+        st.progress(1.0)
+
+    elif row["ร้อยละ"] >= 80:
+
+        st.warning(f"เฝ้าระวัง ({row['ร้อยละ']}%)")
+        st.progress(float(row["ร้อยละ"]/100))
+
+    else:
+
+        st.error(f"ไม่ผ่าน ({row['ร้อยละ']}%)")
+        st.progress(float(row["ร้อยละ"]/100))
+        # =====================================================
+# TOP KPI
+# =====================================================
+
+st.divider()
+
+st.subheader("🏆 อันดับ KPI")
+
+rank = score.sort_values("ร้อยละ", ascending=False)
+
+rank.index = range(1, len(rank)+1)
+
+st.dataframe(
+
+rank,
+
+use_container_width=True
+
+)
+# =====================================================
+# SUMMARY
+# =====================================================
+
+st.divider()
+
+st.subheader("📋 Executive Summary")
+
+pass_kpi = len(score[score["ร้อยละ"] >= 100])
+warn_kpi = len(score[(score["ร้อยละ"] >= 80) & (score["ร้อยละ"] < 100)])
+fail_kpi = len(score[score["ร้อยละ"] < 80])
+
+st.info(f"""
+### ผลการติดตาม KPI
+
+- KPI ทั้งหมด : **{len(score)} ตัว**
+- ผ่านเป้าหมาย : **{pass_kpi} ตัว**
+- เฝ้าระวัง : **{warn_kpi} ตัว**
+- ไม่ผ่าน : **{fail_kpi} ตัว**
+
+**ผลการดำเนินงานโดยรวมอยู่ในเกณฑ์ดี**
+""")
