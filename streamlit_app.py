@@ -600,26 +600,26 @@ st.subheader("🎯 KPI Scoreboard")
 
 score = df.copy()
 
-score["ร้อยละ"] = (score["Actual"] / score["Target"] * 100).round(1)
-
+score["ร้อยละ"] = score.apply(
+    lambda x: 100 if x["Target"] == 0 else round(x["Actual"] / x["Target"] * 100, 1),
+    axis=1
+)
 for i, row in score.iterrows():
 
     st.markdown(f"### {row['ตัวชี้วัด']}")
 
-    if row["ร้อยละ"] >= 100:
+    percent = min(float(row["ร้อยละ"]) / 100, 1.0)
 
+    if row["ร้อยละ"] >= 100:
         st.success(f"ผ่านเป้าหมาย ({row['ร้อยละ']}%)")
-        st.progress(1.0)
 
     elif row["ร้อยละ"] >= 80:
-
         st.warning(f"เฝ้าระวัง ({row['ร้อยละ']}%)")
-        st.progress(float(row["ร้อยละ"]/100))
 
     else:
-
         st.error(f"ไม่ผ่าน ({row['ร้อยละ']}%)")
-        st.progress(float(row["ร้อยละ"]/100))
+
+    st.progress(percent)
         # =====================================================
 # TOP KPI
 # =====================================================
