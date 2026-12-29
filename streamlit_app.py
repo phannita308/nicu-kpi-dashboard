@@ -1,11 +1,13 @@
 import streamlit as st
-
+from PIL import Image
 st.set_page_config(
     page_title="NICU KPI Dashboard",
     page_icon="👶",
     layout="wide"
 )
-
+# โหลดรูป
+logo = Image.open("images/logo.png")
+baby = Image.open("images/baby.png")
 # ------------------------
 # CSS
 # ------------------------
@@ -50,8 +52,32 @@ st.markdown("""
 # Header
 # ------------------------
 
-st.markdown("""
-<div class="header">
+left, center, right = st.columns([1,5,2])
+
+with left:
+    st.image(logo, width=120)
+
+with center:
+
+    st.markdown("""
+    <div style='padding-top:15px'>
+    <h1 style='color:#1565C0;margin-bottom:0'>
+    NICU KPI DIGITAL DASHBOARD
+    </h1>
+
+    <h3 style='margin-top:5px;color:#555'>
+    NICU โรงพยาบาลท่าศาลา
+    </h3>
+
+    <h4 style='color:#888'>
+    ปีงบประมาณ 2570
+    </h4>
+    </div>
+    """,
+    unsafe_allow_html=True)
+
+with right:
+    st.image(baby, width=220)
 
 <h1>👶 NICU KPI DIGITAL DASHBOARD</h1>
 
