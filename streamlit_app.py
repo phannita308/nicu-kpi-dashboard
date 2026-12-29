@@ -79,7 +79,12 @@ with center:
 with right:
     st.image(baby, width=220)
 
+st.markdown("""
+<div class="header">
 <h1>👶 NICU KPI DIGITAL DASHBOARD</h1>
+<h3>NICU โรงพยาบาลท่าศาลา | ปีงบประมาณ 2570</h3>
+</div>
+""", unsafe_allow_html=True)
 
 <h3>NICU โรงพยาบาลท่าศาลา | ปีงบประมาณ 2570</h3>
 
