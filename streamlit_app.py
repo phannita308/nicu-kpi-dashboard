@@ -2,7 +2,7 @@ import streamlit as st
 import pandas as pd
 import plotly.express as px
 from PIL import Image
-
+import os
 # ---------------------------------
 # Page
 # ---------------------------------
@@ -71,7 +71,21 @@ try:
     baby = Image.open("Kawaii NICU KPI Dashboard Baby.png")
 except:
     baby = None
+# ==========================================
+# LOAD KPI FROM EXCEL
+# ==========================================
 
+excel_file = "ตัวชี้วัดคุณภาพการพยาบาลผู้ป่วยหนัก(NICU) (2)(1).xlsx"
+
+if os.path.exists(excel_file):
+    df = pd.read_excel(
+        excel_file,
+        sheet_name="ตัวชี้วัดหน่วยงานSPปีงบ70"
+    )
+    st.success("✅ โหลดข้อมูล KPI ปีงบ 2570 สำเร็จ")
+else:
+    st.error("❌ ไม่พบไฟล์ Excel")
+    st.stop()
 # ---------------------------------
 # Sidebar
 # ---------------------------------
