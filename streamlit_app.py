@@ -13,8 +13,8 @@ st.set_page_config(
 # -----------------------------
 # Images
 # -----------------------------
-logo = Image.open("images/logo.png")
-baby = Image.open("images/baby.png")
+logo = Image.open("โลโก้ รพ ใหม่.jpg")
+baby = Image.open("Kawaii NICU KPI Dashboard Baby.png")
 
 # -----------------------------
 # CSS
