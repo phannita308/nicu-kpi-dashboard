@@ -85,7 +85,7 @@ df = pd.read_excel(
     excel_file,
     sheet_name=0
 )
-    st.success("✅ โหลดข้อมูล KPI ปีงบ 2570 สำเร็จ")
+st.success("✅ โหลดข้อมูล KPI ปีงบ 2570 สำเร็จ")
 else:
     st.error("❌ ไม่พบไฟล์ Excel")
     st.stop()
