@@ -122,7 +122,175 @@ with right:
     if baby:
         st.image(baby, width=320)
 
-st.divider()
+st.markdown("<br>",unsafe_allow_html=True)
+
+# ===========================
+# KPI CARD STYLE
+# ===========================
+
+css="""
+<style>
+
+.kcard{
+
+background:white;
+
+padding:20px;
+
+border-radius:18px;
+
+box-shadow:0 8px 18px rgba(0,0,0,.08);
+
+text-align:center;
+
+transition:.25s;
+
+}
+
+.kcard:hover{
+
+transform:translateY(-4px);
+
+}
+
+.knum{
+
+font-size:52px;
+
+font-weight:bold;
+
+}
+
+.ktitle{
+
+font-size:22px;
+
+font-weight:700;
+
+margin-top:10px;
+
+}
+
+.ksub{
+
+color:gray;
+
+font-size:16px;
+
+}
+
+</style>
+"""
+
+st.markdown(css,unsafe_allow_html=True)
+
+a,b,c,d=st.columns(4)
+
+with a:
+
+    st.markdown(f"""
+
+<div class="kcard">
+
+<div style="font-size:55px;">📋</div>
+
+<div class="knum" style="color:#1565C0;">10</div>
+
+<div class="ktitle">
+
+KPI ทั้งหมด
+
+</div>
+
+<div class="ksub">
+
+ตัวชี้วัดทั้งหมด
+
+</div>
+
+</div>
+
+""",unsafe_allow_html=True)
+
+with b:
+
+    st.markdown("""
+
+<div class="kcard">
+
+<div style="font-size:55px;">✅</div>
+
+<div class="knum" style="color:#2E7D32;">7</div>
+
+<div class="ktitle">
+
+ผ่านเป้าหมาย
+
+</div>
+
+<div class="ksub">
+
+70%
+
+</div>
+
+</div>
+
+""",unsafe_allow_html=True)
+
+with c:
+
+    st.markdown("""
+
+<div class="kcard">
+
+<div style="font-size:55px;">⚠️</div>
+
+<div class="knum" style="color:#F9A825;">2</div>
+
+<div class="ktitle">
+
+เฝ้าระวัง
+
+</div>
+
+<div class="ksub">
+
+20%
+
+</div>
+
+</div>
+
+""",unsafe_allow_html=True)
+
+with d:
+
+    st.markdown("""
+
+<div class="kcard">
+
+<div style="font-size:55px;">❌</div>
+
+<div class="knum" style="color:#D32F2F;">1</div>
+
+<div class="ktitle">
+
+ไม่ผ่าน
+
+</div>
+
+<div class="ksub">
+
+10%
+
+</div>
+
+</div>
+
+""",unsafe_allow_html=True)
+
+st.markdown("<br>",unsafe_allow_html=True)
 
 # ---------------------------------
 # Filter
