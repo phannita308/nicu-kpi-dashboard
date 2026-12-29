@@ -64,18 +64,6 @@ with center:
     <h1 style='color:#1565C0;margin-bottom:0'>
     NICU KPI DIGITAL DASHBOARD
     </h1>
-
-    <h3 style='margin-top:5px;color:#555'>
-    NICU โรงพยาบาลท่าศาลา
-    </h3>
-
-    <h4 style='color:#888'>
-    ปีงบประมาณ 2570
-    </h4>
-    </div>
-    """,
-    unsafe_allow_html=True)
-
 with right:
     st.image(baby, width=220)
 
