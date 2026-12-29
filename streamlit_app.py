@@ -1,5 +1,6 @@
 import streamlit as st
 import pandas as pd
+import plotly.express as px
 from PIL import Image
 
 # ---------------------------------
@@ -328,27 +329,90 @@ with f3:
 
 st.divider()
 # ---------------------------------
-# Data
+# DATA
 # ---------------------------------
 
 df = pd.DataFrame({
-    "ตัวชี้วัด":[
-        "Productivity",
-        "Complaint",
-        "Satisfaction",
-        "Hypothermia",
-        "Mortality",
-        "Medication Error",
-        "Refer Out",
-        "Pressure Injury",
-        "Identify Error",
-        "Pneumothorax"
-    ],
-    "ค่า":[97,0,94,4,1,0,2,0,0,1]
+
+"ตัวชี้วัด":[
+"Productivity",
+"Complaint",
+"Satisfaction",
+"Hypothermia",
+"Mortality",
+"Medication Error",
+"Refer Out",
+"Pressure Injury",
+"Identify Error",
+"Pneumothorax"
+],
+
+"Target":[95,0,90,5,2,0,3,0,0,2],
+
+"Actual":[97,0,94,4,1,0,2,0,0,1]
+
 })
 
-st.subheader("📋 ข้อมูล KPI")
+# ---------------------------------
+# GRAPH
+# ---------------------------------
 
-st.dataframe(df, use_container_width=True)
+import plotly.express as px
 
-st.success("Dashboard Version 2.0")
+st.subheader("📊 ผลการดำเนินงาน KPI")
+
+fig = px.bar(
+
+df,
+
+x="ตัวชี้วัด",
+
+y=["Target","Actual"],
+
+barmode="group",
+
+text_auto=True,
+
+height=500,
+
+color_discrete_sequence=["#90CAF9","#1565C0"]
+
+)
+
+fig.update_layout(
+
+plot_bgcolor="white",
+
+paper_bgcolor="white",
+
+font_size=16,
+
+legend_title="",
+
+xaxis_title="",
+
+yaxis_title="ค่า KPI"
+
+)
+
+st.plotly_chart(fig,use_container_width=True)
+
+st.divider()
+
+# ---------------------------------
+# TABLE
+# ---------------------------------
+
+st.subheader("📋 ตารางข้อมูล KPI")
+
+st.dataframe(
+
+df,
+
+use_container_width=True,
+
+hide_index=True
+
+)
+
+st.success("Dashboard Version 3.0")
