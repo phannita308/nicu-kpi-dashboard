@@ -1,45 +1,28 @@
 import streamlit as st
 import pandas as pd
-import plotly.express as px
-import plotly.graph_objects as go
-from PIL import Image
-
-# ==========================================
-# PAGE CONFIG
-# ==========================================
 
 st.set_page_config(
     page_title="NICU KPI Dashboard",
     page_icon="👶",
-    layout="wide",
-    initial_sidebar_state="expanded"
+    layout="wide"
 )
 
-# ==========================================
-# THEME COLOR
-# ==========================================
+st.title("👶 NICU KPI Dashboard")
+st.subheader("โรงพยาบาลท่าศาลา")
 
-PRIMARY="#1565C0"
-SUCCESS="#43A047"
-WARNING="#F9A825"
-DANGER="#E53935"
-LIGHT="#EEF6FF"
-WHITE="#FFFFFF"
+st.divider()
 
-# ==========================================
-# IMAGE
-# ==========================================
+col1,col2,col3,col4=st.columns(4)
 
-logo=Image.open("โลโก้ รพ ใหม่.jpg")
-baby=Image.open("Kawaii NICU KPI Dashboard Baby.png")
+col1.metric("KPI ทั้งหมด",10)
+col2.metric("ผ่านเป้าหมาย",7)
+col3.metric("เฝ้าระวัง",2)
+col4.metric("ไม่ผ่าน",1)
 
-# ==========================================
-# SAMPLE DATA
-# ==========================================
+st.divider()
 
-kpi=pd.DataFrame({
-
-"KPI":[
+df=pd.DataFrame({
+"ตัวชี้วัด":[
 "Productivity",
 "Complaint",
 "Satisfaction",
@@ -51,139 +34,7 @@ kpi=pd.DataFrame({
 "Identify Error",
 "Pneumothorax"
 ],
-
-"Target":[
-95,
-0,
-90,
-5,
-2,
-0,
-3,
-0,
-0,
-2
-],
-
-"Actual":[
-97,
-0,
-94,
-4,
-1,
-0,
-2,
-0,
-0,
-1
-]
-
+"ค่า":[97,0,94,4,1,0,2,0,0,1]
 })
 
-# ==========================================
-# CSS
-# ==========================================
-
-st.markdown("""
-
-<style>
-
-/*********************
-BACKGROUND
-*********************/
-
-.stApp{
-
-background:#EEF5FF;
-
-}
-
-/*********************
-SIDEBAR
-*********************/
-
-section[data-testid="stSidebar"]{
-
-background:#1565C0;
-
-}
-
-section[data-testid="stSidebar"] *{
-
-color:white;
-
-}
-
-/*********************
-HEADER
-*********************/
-
-.header{
-
-background:white;
-
-border-radius:25px;
-
-padding:25px;
-
-box-shadow:0px 10px 30px rgba(0,0,0,.08);
-
-}
-
-/*********************
-CARD
-*********************/
-
-.card{
-
-background:white;
-
-border-radius:20px;
-
-padding:25px;
-
-box-shadow:0px 10px 25px rgba(0,0,0,.08);
-
-transition:0.3s;
-
-}
-
-.card:hover{
-
-transform:translateY(-5px);
-
-box-shadow:0px 18px 35px rgba(0,0,0,.15);
-
-}
-
-.big{
-
-font-size:54px;
-
-font-weight:bold;
-
-}
-
-.small{
-
-font-size:18px;
-
-color:#666;
-
-}
-
-/*********************
-IMAGE
-*********************/
-
-img{
-
-border-radius:20px;
-
-box-shadow:0px 10px 25px rgba(0,0,0,.15);
-
-}
-
-</style>
-
-""",unsafe_allow_html=True)
+st.dataframe(df,use_container_width=True)
