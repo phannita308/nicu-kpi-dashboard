@@ -416,3 +416,78 @@ hide_index=True
 )
 
 st.success("Dashboard Version 3.0")
+st.divider()
+
+st.subheader("📈 สรุปผล KPI")
+
+left,right = st.columns(2)
+
+with left:
+
+    pie = px.pie(
+
+        names=["ผ่าน","เฝ้าระวัง","ไม่ผ่าน"],
+
+        values=[7,2,1],
+
+        hole=0.55,
+
+        color=["ผ่าน","เฝ้าระวัง","ไม่ผ่าน"],
+
+        color_discrete_map={
+
+            "ผ่าน":"#2E7D32",
+
+            "เฝ้าระวัง":"#F9A825",
+
+            "ไม่ผ่าน":"#E53935"
+
+        }
+
+    )
+
+    pie.update_layout(
+
+        showlegend=True,
+
+        title="สัดส่วน KPI"
+
+    )
+
+    st.plotly_chart(pie,use_container_width=True)
+
+with right:
+
+    import plotly.graph_objects as go
+
+    fig = go.Figure(go.Indicator(
+
+        mode="gauge+number",
+
+        value=70,
+
+        title={'text':"KPI Achievement (%)"},
+
+        gauge={
+
+            'axis':{'range':[0,100]},
+
+            'bar':{'color':"#1565C0"},
+
+            'steps':[
+
+                {'range':[0,50],'color':'#FDECEC'},
+
+                {'range':[50,80],'color':'#FFF8E1'},
+
+                {'range':[80,100],'color':'#E8F5E9'}
+
+            ]
+
+        }
+
+    ))
+
+    fig.update_layout(height=420)
+
+    st.plotly_chart(fig,use_container_width=True)
