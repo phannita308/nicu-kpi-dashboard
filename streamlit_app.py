@@ -75,13 +75,16 @@ except:
 # LOAD KPI FROM EXCEL
 # ==========================================
 
-excel_file = "ตัวชี้วัดคุณภาพการพยาบาลผู้ป่วยหนัก(NICU) (2)(1).xlsx"
+# ==========================
+# อ่านข้อมูลจาก Excel
+# ==========================
 
-if os.path.exists(excel_file):
-    df = pd.read_excel(
-        excel_file,
-        sheet_name="ตัวชี้วัดหน่วยงานSPปีงบ70"
-    )
+excel_file = "ตัวชี้วัดคุณภาพการพยาบาลผู้ป่วยหนัก(NICU) (2)(2).xlsx"
+
+df = pd.read_excel(
+    excel_file,
+    sheet_name=0
+)
     st.success("✅ โหลดข้อมูล KPI ปีงบ 2570 สำเร็จ")
 else:
     st.error("❌ ไม่พบไฟล์ Excel")
