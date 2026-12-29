@@ -661,3 +661,42 @@ st.info(f"""
 
 **ผลการดำเนินงานโดยรวมอยู่ในเกณฑ์ดี**
 """)
+# ==========================================================
+# KPI Gauge Dashboard
+# ==========================================================
+
+import plotly.graph_objects as go
+
+st.divider()
+st.subheader("🎯 KPI Dashboard")
+
+cols = st.columns(2)
+
+for i, row in df.iterrows():
+
+    percent = 100 if row["Target"] == 0 else (row["Actual"] / row["Target"]) * 100
+    percent = max(0, min(percent, 100))
+
+    fig = go.Figure(go.Indicator(
+        mode="gauge+number",
+        value=percent,
+        number={"suffix": "%"},
+        title={"text": row["ตัวชี้วัด"]},
+        gauge={
+            "axis": {"range": [0, 100]},
+            "bar": {"color": "#1565C0"},
+            "steps": [
+                {"range": [0, 79], "color": "#FDECEC"},
+                {"range": [80, 99], "color": "#FFF8E1"},
+                {"range": [99, 100], "color": "#E8F5E9"},
+            ],
+        },
+    ))
+
+    fig.update_layout(
+        height=300,
+        margin=dict(l=20, r=20, t=50, b=20)
+    )
+
+    with cols[i % 2]:
+        st.plotly_chart(fig, use_container_width=True)
