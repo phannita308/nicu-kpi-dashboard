@@ -51,29 +51,37 @@ st.markdown("""
 # ------------------------
 # Header
 # ------------------------
-
 left, center, right = st.columns([1,5,2])
-
 with left:
     st.image(logo, width=120)
 
 with center:
-
     st.markdown("""
-    <div style='padding-top:15px'>
-    <h1 style='color:#1565C0;margin-bottom:0'>
-    NICU KPI DIGITAL DASHBOARD
-    </h1>
+    <div style='padding-top:20px'>
+        <h1 style='color:#1565C0;margin-bottom:0;'>
+            NICU KPI DIGITAL DASHBOARD
+        </h1>
+
+        <h3 style='margin-top:5px;color:#555;'>
+            NICU โรงพยาบาลท่าศาลา
+        </h3>
+
+        <h4 style='color:#888;'>
+            ปีงบประมาณ 2570
+        </h4>
+    </div>
+    """, unsafe_allow_html=True)
+
 with right:
     st.image(baby, width=220)
 
-st.markdown("""
-<div class="header">
-<h1>👶 NICU KPI DIGITAL DASHBOARD</h1>
-<h3>NICU โรงพยาบาลท่าศาลา | ปีงบประมาณ 2570</h3>
-</div>
-""", unsafe_allow_html=True)
+st.write("")
+with right:
+    st.image(baby, width=220)
 
+st.write("")
+with left:
+    st.image(logo, width=120)
 <h3>NICU โรงพยาบาลท่าศาลา | ปีงบประมาณ 2570</h3>
 
 </div>
