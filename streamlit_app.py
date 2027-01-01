@@ -85,7 +85,7 @@ excel_file = "ตัวชี้วัดคุณภาพการพยาบ
 df = pd.read_excel(
     excel_file,
     sheet_name=0,
-    header=2
+    header=None
 )
 st.write(df.columns.tolist())
 st.dataframe(df.head())
