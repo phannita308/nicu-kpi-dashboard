@@ -234,11 +234,24 @@ with a:
 
 with b:
     st.markdown(f"""
-    ...
-    {pass_kpi}
-    ...
-    """, unsafe_allow_html=True)
+    <div class="kcard">
 
+        <div style="font-size:55px;">✅</div>
+
+        <div class="knum" style="color:#2E7D32;">
+            {pass_kpi}
+        </div>
+
+        <div class="ktitle">
+            ผ่านเป้าหมาย
+        </div>
+
+        <div class="ksub">
+            70%
+        </div>
+
+    </div>
+    """, unsafe_allow_html=True)
 with c:
     st.markdown(f"""
     ...
