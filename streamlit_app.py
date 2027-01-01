@@ -80,17 +80,29 @@ except:
 # ==========================
 # อ่านข้อมูลจาก Excel
 # ==========================
+from openpyxl import load_workbook
 
-excel_file = "ตัวชี้วัดคุณภาพการพยาบาลผู้ป่วยหนัก(NICU) (2)(1).xlsx"
-df = pd.read_excel(
-    excel_file,
-    sheet_name=0,
-    header=1
+wb = load_workbook(
+    "ตัวชี้วัดคุณภาพการพยาบาลผู้ป่วยหนัก(NICU)(1).xlsx",
+    data_only=True
 )
 
-df = df.dropna(how="all")
-df = df.reset_index(drop=True)
-st.success("✅ โหลดข้อมูล KPI ปีงบ 2570 สำเร็จ")
+ws = wb["  ตัวชี้วัดหน่วยงานSPปีงบ70"]
+
+records = []
+
+for row in ws.iter_rows(min_row=3, max_col=16, values_only=True):
+
+    if row[0] is None:
+        continue
+
+    records.append({
+        "KPI": row[0],
+        "Target": row[1],
+        "Result": row[15]
+    })
+
+df = pd.DataFrame(records)
 # ---------------------------------
 # Sidebar
 # ---------------------------------
