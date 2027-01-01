@@ -225,7 +225,7 @@ with a:
 
 <div style="font-size:55px;">📋</div>
 
-<div class="knum" style="color:#1565C0;">10</div>
+<div class="knum" style="color:#1565C0;">{total_kpi}</div>
 
 <div class="ktitle">
 
@@ -251,7 +251,7 @@ with b:
 
 <div style="font-size:55px;">✅</div>
 
-<div class="knum" style="color:#2E7D32;">7</div>
+<div class="knum" style="color:#2E7D32;">{pass_count}</div>
 
 <div class="ktitle">
 
@@ -277,7 +277,7 @@ with c:
 
 <div style="font-size:55px;">⚠️</div>
 
-<div class="knum" style="color:#F9A825;">2</div>
+<div class="knum" style="color:#F9A825;">{warning_count}</div>
 
 <div class="ktitle">
 
@@ -303,7 +303,7 @@ with d:
 
 <div style="font-size:55px;">❌</div>
 
-<div class="knum" style="color:#D32F2F;">1</div>
+<div class="knum" style="color:#D32F2F;">{fail_count}</div>
 
 <div class="ktitle">
 
@@ -358,34 +358,22 @@ with f3:
     )
 
 st.divider()
-# ---------------------------------
-# DATA
-# ---------------------------------
-
-# ---------------------------------
-# DATA
-# ---------------------------------
-
-df = pd.DataFrame({
-
-"ตัวชี้วัด":[
-"Productivity",
-"Complaint",
-"Satisfaction",
-"Hypothermia",
-"Mortality",
-"Medication Error",
-"Refer Out",
-"Pressure Injury",
-"Identify Error",
-"Pneumothorax"
-],
-
-"Target":[95,0,90,5,2,0,3,0,0,2],
-
-"Actual":[97,0,94,4,1,0,2,0,0,1]
-
+# ใช้ข้อมูลที่อ่านจาก Excel
+df = df.rename(columns={
+    "KPI": "ตัวชี้วัด",
+    "Result": "Actual"
 })
+
+# แปลงเป็นตัวเลข
+df["Target"] = pd.to_numeric(df["Target"], errors="coerce")
+df["Actual"] = pd.to_numeric(df["Actual"], errors="coerce")
+
+# ลบข้อมูลว่าง
+df = df.dropna(subset=["ตัวชี้วัด"])
+
+# ถ้า Target หรือ Actual ว่างให้เป็น 0
+df["Target"] = df["Target"].fillna(0)
+df["Actual"] = df["Actual"].fillna(0)
 # ---------------------------------
 # GRAPH
 # ---------------------------------
@@ -393,7 +381,16 @@ df = pd.DataFrame({
 import plotly.express as px
 
 st.subheader("📊 ผลการดำเนินงาน KPI")
+total_kpi = len(df)
 
+pass_count = (df["Actual"] >= df["Target"]).sum()
+
+warning_count = (
+    (df["Actual"] >= df["Target"] * 0.8) &
+    (df["Actual"] < df["Target"])
+).sum()
+
+fail_count = (df["Actual"] < df["Target"] * 0.8).sum()
 fig = px.bar(
 
 df,
@@ -461,7 +458,7 @@ with left:
 
         names=["ผ่าน","เฝ้าระวัง","ไม่ผ่าน"],
 
-        values=[7,2,1],
+        values=[pass_count, warning_count, fail_count],
 
         hole=0.55,
 
