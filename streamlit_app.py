@@ -235,7 +235,7 @@ with b:
     st.markdown(f"""
     <div class="kcard">
 
-        <div style="font-size:55px;">✅</div>
+        <div style="font-size:55px;">&#9989;</div>
 
         <div class="knum" style="color:#2E7D32;">
             {pass_kpi}
@@ -253,93 +253,45 @@ with b:
     """, unsafe_allow_html=True)
 with c:
     st.markdown(f"""
-    ...
-    {warning_kpi}
-    ...
+    <div class="kcard">
+
+        <div style="font-size:55px;">&#9888;</div>
+
+        <div class="knum" style="color:#F9A825;">
+            {warning_kpi}
+        </div>
+
+        <div class="ktitle">
+            เฝ้าระวัง
+        </div>
+
+        <div class="ksub">
+            20%
+        </div>
+
+    </div>
     """, unsafe_allow_html=True)
 
 with d:
     st.markdown(f"""
-    ...
-    {fail_kpi}
-    ...
+    <div class="kcard">
+
+        <div style="font-size:55px;">&#10060;</div>
+
+        <div class="knum" style="color:#D32F2F;">
+            {fail_kpi}
+        </div>
+
+        <div class="ktitle">
+            ไม่ผ่าน
+        </div>
+
+        <div class="ksub">
+            10%
+        </div>
+
+    </div>
     """, unsafe_allow_html=True)
-
-<div class="kcard">
-
-<div style="font-size:55px;">✅</div>
-
-<div class="knum" style="color:#2E7D32;">{{pass_kpi}}</div>
-
-<div class="ktitle">
-
-ผ่านเป้าหมาย
-
-</div>
-
-<div class="ksub">
-
-70%
-
-</div>
-
-</div>
-
-""",unsafe_allow_html=True)
-
-with c:
-
-    st.markdown(f"""
-
-<div class="kcard">
-
-<div style="font-size:55px;">⚠️</div>
-
-<div class="knum" style="color:#F9A825;">{{warning_kpi}}</div>
-
-<div class="ktitle">
-
-เฝ้าระวัง
-
-</div>
-
-<div class="ksub">
-
-20%
-
-</div>
-
-</div>
-
-""",unsafe_allow_html=True)
-
-with d:
-
-    st.markdown("""
-
-<div class="kcard">
-
-<div style="font-size:55px;">❌</div>
-
-<div class="knum" style="color:#D32F2F;">{{fail_kpi}}</div>
-
-<div class="ktitle">
-
-ไม่ผ่าน
-
-</div>
-
-<div class="ksub">
-
-10%
-
-</div>
-
-</div>
-
-""",unsafe_allow_html=True)
-
-st.markdown("<br>",unsafe_allow_html=True)
 
 f1, f2, f3 = st.columns(3)
 
