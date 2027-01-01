@@ -85,10 +85,11 @@ excel_file = "ตัวชี้วัดคุณภาพการพยาบ
 df = pd.read_excel(
     excel_file,
     sheet_name=0,
-    header=[1,2]
+    header=1
 )
-st.write(df.columns.tolist())
-st.dataframe(df.head())
+
+df = df.dropna(how="all")
+df = df.reset_index(drop=True)
 st.success("✅ โหลดข้อมูล KPI ปีงบ 2570 สำเร็จ")
 # ---------------------------------
 # Sidebar
