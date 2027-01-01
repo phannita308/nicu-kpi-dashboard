@@ -375,6 +375,14 @@ df = df.dropna(subset=["ตัวชี้วัด"])
 df["Target"] = df["Target"].fillna(0)
 df["Actual"] = df["Actual"].fillna(0)
 total_kpi = len(df)
+pass_count = (df["Actual"] >= df["Target"]).sum()
+
+warning_count = (
+    (df["Actual"] >= df["Target"] * 0.8)
+    & (df["Actual"] < df["Target"])
+).sum()
+
+fail_count = (df["Actual"] < df["Target"] * 0.8).sum()
 
 pass_count = (df["Actual"] >= df["Target"]).sum()
 
