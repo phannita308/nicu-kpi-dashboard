@@ -231,7 +231,6 @@ with a:
     {total_kpi}
     ...
     """, unsafe_allow_html=True)
-
 with b:
     st.markdown(f"""
     <div class="kcard">
