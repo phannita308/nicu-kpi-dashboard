@@ -86,6 +86,8 @@ df = pd.read_excel(
     excel_file,
     sheet_name=0
 )
+st.write(df.columns.tolist())
+st.dataframe(df.head())
 st.success("✅ โหลดข้อมูล KPI ปีงบ 2570 สำเร็จ")
 # ---------------------------------
 # Sidebar
