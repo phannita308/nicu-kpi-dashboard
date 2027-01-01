@@ -218,7 +218,10 @@ st.markdown(css,unsafe_allow_html=True)
 a,b,c,d=st.columns(4)
 
 with a:
-
+total_kpi = len(df)
+pass_kpi = (df["Actual"] >= df["Target"]).sum()
+warning_kpi = ((df["Actual"] >= df["Target"] * 0.8) & (df["Actual"] < df["Target"])).sum()
+fail_kpi = (df["Actual"] < df["Target"] * 0.8).sum()
     st.markdown(f"""
 
 <div class="kcard">
