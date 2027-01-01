@@ -215,46 +215,49 @@ font-size:16px;
 
 st.markdown(css,unsafe_allow_html=True)
 
-a,b,c,d=st.columns(4)
+a,b,c,d = st.columns(4)
 
-with a:
 total_kpi = len(df)
 pass_kpi = (df["Actual"] >= df["Target"]).sum()
-warning_kpi = ((df["Actual"] >= df["Target"] * 0.8) & (df["Actual"] < df["Target"])).sum()
-fail_kpi = (df["Actual"] < df["Target"] * 0.8).sum()
+warning_kpi = (
+    ((df["Actual"] >= df["Target"]*0.8) &
+     (df["Actual"] < df["Target"]))
+).sum()
+fail_kpi = (df["Actual"] < df["Target"]*0.8).sum()
+
+with a:
     st.markdown(f"""
-
-<div class="kcard">
-
-<div style="font-size:55px;">📋</div>
-
-<div class="knum" style="color:#1565C0;">{total_kpi}</div>
-
-<div class="ktitle">
-
-KPI ทั้งหมด
-
-</div>
-
-<div class="ksub">
-
-ตัวชี้วัดทั้งหมด
-
-</div>
-
-</div>
-
-""",unsafe_allow_html=True)
+    ...
+    {total_kpi}
+    ...
+    """, unsafe_allow_html=True)
 
 with b:
+    st.markdown(f"""
+    ...
+    {pass_kpi}
+    ...
+    """, unsafe_allow_html=True)
 
-    st.markdown("""
+with c:
+    st.markdown(f"""
+    ...
+    {warning_kpi}
+    ...
+    """, unsafe_allow_html=True)
+
+with d:
+    st.markdown(f"""
+    ...
+    {fail_kpi}
+    ...
+    """, unsafe_allow_html=True)
 
 <div class="kcard">
 
 <div style="font-size:55px;">✅</div>
 
-<div class="knum" style="color:#2E7D32;">{pass_count}</div>
+<div class="knum" style="color:#2E7D32;">{{pass_kpi}}</div>
 
 <div class="ktitle">
 
@@ -274,13 +277,13 @@ with b:
 
 with c:
 
-    st.markdown("""
+    st.markdown(f"""
 
 <div class="kcard">
 
 <div style="font-size:55px;">⚠️</div>
 
-<div class="knum" style="color:#F9A825;">{warning_count}</div>
+<div class="knum" style="color:#F9A825;">{{warning_kpi}}</div>
 
 <div class="ktitle">
 
@@ -306,7 +309,7 @@ with d:
 
 <div style="font-size:55px;">❌</div>
 
-<div class="knum" style="color:#D32F2F;">{fail_count}</div>
+<div class="knum" style="color:#D32F2F;">{{fail_kpi}}</div>
 
 <div class="ktitle">
 
