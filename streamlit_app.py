@@ -84,7 +84,8 @@ except:
 excel_file = "ตัวชี้วัดคุณภาพการพยาบาลผู้ป่วยหนัก(NICU) (2)(1).xlsx"
 df = pd.read_excel(
     excel_file,
-    sheet_name=0
+    sheet_name=0,
+    header=2
 )
 st.write(df.columns.tolist())
 st.dataframe(df.head())
