@@ -86,7 +86,6 @@ wb = load_workbook(
     ตัวชี้วัดคุณภาพการพยาบาลผู้ป่วยหนัก(NICU) (2)(1).xlsx,
     data_only=True
 )
-
 ws = wb["  ตัวชี้วัดหน่วยงานSPปีงบ70"]
 
 records = []
