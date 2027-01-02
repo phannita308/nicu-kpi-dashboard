@@ -216,7 +216,7 @@ font-size:16px;
 st.markdown(css,unsafe_allow_html=True)
 
 a,b,c,d = st.columns(4)
-
+st.write(df.columns)
 total_kpi = len(df)
 pass_kpi = (df["Actual"] >= df["Target"]).sum()
 warning_kpi = (
