@@ -9,8 +9,13 @@ st.set_page_config(
 # Google Sheet CSV URL
 sheet_url = "https://docs.google.com/spreadsheets/d/1bBRdstf9-KxmSuBSYMUP8m3LgIEWkf2CEXBwJUGtQ7w/export?format=csv&gid=718921695"
 
+# อ่านข้อมูล
 df = pd.read_csv(sheet_url)
 
 st.title("NICU KPI Dashboard")
 
+# แสดงชื่อคอลัมน์
+st.write(df.columns)
+
+# แสดงข้อมูลทั้งหมด
 st.dataframe(df)
