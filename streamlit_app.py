@@ -10,8 +10,7 @@ st.set_page_config(
 sheet_url = "https://docs.google.com/spreadsheets/d/1bBRdstf9-KxmSuBSYMUP8m3LgIEWkf2CEXBwJUGtQ7w/export?format=csv&gid=718921695"
 
 # อ่านข้อมูล
-df = pd.read_csv(sheet_url)
-
+df = pd.read_csv(sheet_url, header=1)
 st.title("NICU KPI Dashboard")
 
 # แสดงชื่อคอลัมน์
